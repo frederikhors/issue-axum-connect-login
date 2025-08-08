@@ -1,0 +1,28 @@
+[package]
+name = "axum-connect-example"
+version = "0.3.0"
+edition = "2021"
+
+[dependencies]
+anyhow = "1.0.95"
+async-stream = "0.3.6"
+axum = "0.8"
+axum-connect = { version = "0.5.1", features = ["axum-extra"] }
+axum-extra = "0.10.0"
+axum-login = { version = "0.18.0" }
+axum-messages = "0.8.0"
+password-auth = "1.0.0"
+serde = "1"
+sqlx = { version = "0.8.1", features = ["sqlite", "time", "runtime-tokio"] }
+time = "0.3.30"
+prost = "0.13.5"
+thiserror = "2.0.11"
+tokio = { version = "1.43.0", features = ["full"] }
+tower-http = { version = "0.6.2", features = ["cors"] }
+tower-sessions = { version = "0.14.0", default-features = false, features = [
+    "signed",
+] }
+tower-sessions-sqlx-store = { version = "0.15.0", features = ["sqlite"] }
+
+[build-dependencies]
+axum-connect-build = { version = "0.5.1" }
